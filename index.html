@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ERP Simulador LCSB</title>
+<meta name="description" content="Simulador ERP de Aplicaciones Informáticas · Liceo Comercial de San Bernardo">
+<meta name="theme-color" content="#132B52">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ERP LCSB">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>
+  :root { --navy:#132B52; --navy2:#24497F; --green:#2E9E5B; --yellow:#F2C14E; --ink:#F4F7FB; --soft:#B9C8E2; }
+  * { box-sizing:border-box }
+  html, body { margin:0; min-height:100%; background:linear-gradient(#24497F, #132B52 70%); color:var(--ink);
+    font-family:system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing:antialiased }
+  main { max-width:480px; margin:0 auto; padding:max(28px, env(safe-area-inset-top)) 22px 40px; text-align:center }
+  .logo { width:116px; height:116px; border-radius:26px; box-shadow:0 10px 30px rgba(0,0,0,.35); margin:10px auto 18px; display:block }
+  h1 { font-size:28px; margin:0 0 6px }
+  .sub { color:var(--soft); font-size:15px; margin:0 0 26px; line-height:1.4 }
+  .card { background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.14); border-radius:20px; padding:20px; text-align:left; margin-bottom:18px }
+  .card h2 { font-size:17px; margin:0 0 14px; color:var(--yellow) }
+  ol { margin:0; padding-left:0; list-style:none; counter-reset:p }
+  ol li { counter-increment:p; position:relative; padding:0 0 14px 44px; line-height:1.45; font-size:16px }
+  ol li::before { content:counter(p); position:absolute; left:0; top:-2px; width:30px; height:30px; border-radius:50%;
+    background:var(--green); color:#fff; font-weight:700; display:grid; place-items:center; font-size:15px }
+  .btn { display:block; width:100%; border:0; border-radius:16px; padding:17px; font-size:18px; font-weight:700; cursor:pointer;
+    text-decoration:none; text-align:center; font-family:inherit }
+  .btn-main { background:var(--yellow); color:var(--navy) }
+  .btn-ghost { background:transparent; color:var(--ink); border:2px solid rgba(255,255,255,.3); margin-top:12px; font-size:16px; padding:14px }
+  .ico { display:inline-block; padding:1px 8px; border-radius:7px; background:rgba(255,255,255,.14); font-weight:600 }
+  .note { color:var(--soft); font-size:14px; line-height:1.45; margin-top:22px }
+  .foot { color:var(--soft); font-size:13px; margin-top:28px }
+  [hidden] { display:none !important }
+  #abriendo { position:fixed; inset:0; display:grid; place-items:center; background:var(--navy); text-align:center; padding:24px }
+  #abriendo p { color:var(--soft); margin:14px 0 22px }
+  .dots::after { content:""; animation:d 1.2s steps(4) infinite }
+  @keyframes d { 0%{content:""} 25%{content:"."} 50%{content:".."} 75%{content:"..."} }
+</style>
+</head>
+<body>
+
+<!-- Pantalla al abrir desde el ícono instalado -->
+<section id="abriendo" hidden>
+  <div>
+    <img class="logo" src="icons/icon-512.png" alt="">
+    <h1>ERP Simulador LCSB</h1>
+    <p id="estado"><span class="dots">Abriendo</span></p>
+    <a class="btn btn-main" id="entrar2" href="#">Entrar al ERP</a>
+  </div>
+</section>
+
+<!-- Portada para instalar (al escanear el QR) -->
+<main id="portada">
+  <img class="logo" src="icons/icon-512.png" alt="Ícono del ERP Simulador LCSB">
+  <h1>ERP Simulador LCSB</h1>
+  <p class="sub">Aplicaciones Informáticas · Logística, Recursos Humanos y Contabilidad</p>
+
+  <button class="btn btn-main" id="instalar" hidden>Instalar la app</button>
+
+  <div class="card" id="guia-android" hidden>
+    <h2>Instálala en tu Android</h2>
+    <ol>
+      <li>Abre esta página en <b>Chrome</b>.</li>
+      <li>Toca el menú <span class="ico">⋮</span> arriba a la derecha.</li>
+      <li>Elige <b>Instalar app</b> o <b>Agregar a la pantalla principal</b>.</li>
+    </ol>
+  </div>
+
+  <div class="card" id="guia-ios" hidden>
+    <h2>Instálala en tu iPhone</h2>
+    <ol>
+      <li>Abre esta página en <b>Safari</b>.</li>
+      <li>Toca <b>Compartir</b> <span class="ico">⬆︎</span> en la barra de abajo.</li>
+      <li>Elige <b>Agregar a inicio</b> y luego <b>Agregar</b>.</li>
+    </ol>
+  </div>
+
+  <div class="card" id="guia-pc" hidden>
+    <h2>Desde un computador</h2>
+    <ol>
+      <li>En Chrome o Edge, toca el ícono de instalar en la barra de direcciones.</li>
+      <li>O simplemente entra con el botón de abajo.</li>
+    </ol>
+  </div>
+
+  <a class="btn btn-ghost" id="entrar" href="#">Entrar sin instalar</a>
+
+  <p class="note">Ingresa con tu cuenta institucional (@liceocomercialsb.cl o @comeduc.cl). En iPhone, la primera vez que abras la app instalada te pedirá iniciar sesión.</p>
+  <p class="foot">Liceo Comercial de San Bernardo · Fundación Educacional Comeduc</p>
+</main>
+
+<script>
+  // Dirección del ERP en Apps Script. Si algún día cambia, solo se edita esta línea.
+  const ERP = 'https://script.google.com/a/macros/comeduc.cl/s/AKfycbyrOVYIl05W9e3f107h0M__-r4QNQ3aPwV5vWDY2P-FQ4yyPc1cj3qDpHToE3mKV44/exec';
+
+  const $ = (id) => document.getElementById(id);
+  $('entrar').href = ERP;
+  $('entrar2').href = ERP;
+
+  const ua = navigator.userAgent;
+  const esIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const esAndroid = /Android/.test(ua);
+  const instalada = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+
+  if (instalada) {
+    // Abierta desde el ícono: va directo al ERP.
+    $('portada').hidden = true;
+    $('abriendo').hidden = false;
+    if (navigator.onLine === false) {
+      $('estado').textContent = 'Sin conexión a internet. Revisa tu señal y vuelve a intentar.';
+    } else {
+      setTimeout(() => location.replace(ERP), 450);
+    }
+  } else {
+    // Abierta desde el QR: muestra cómo instalarla.
+    $(esIOS ? 'guia-ios' : esAndroid ? 'guia-android' : 'guia-pc').hidden = false;
+  }
+
+  // Android y computador: botón de instalar directo cuando el navegador lo permite.
+  let aviso = null;
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    aviso = e;
+    if (!instalada) $('instalar').hidden = false;
+  });
+  $('instalar').addEventListener('click', async () => {
+    if (!aviso) return;
+    aviso.prompt();
+    const r = await aviso.userChoice;
+    aviso = null;
+    $('instalar').hidden = true;
+    if (r.outcome === 'accepted') $('instalar').insertAdjacentHTML('afterend', '<p class="note">¡Listo! Busca el ícono <b>ERP LCSB</b> en tu pantalla de inicio.</p>');
+  });
+
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
+</body>
+</html>
